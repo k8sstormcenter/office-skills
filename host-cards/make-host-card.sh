@@ -24,7 +24,7 @@ SPONSOR_LABEL="SPONSORED BY"
 HOST_LABEL="HOSTED BY"
 W=1920
 H=1080
-FONT="Inter"
+FONT="Barlow"
 TEXT_COLOR="black"
 
 usage() {
@@ -88,7 +88,7 @@ case "$SPONSOR" in
     if command -v rsvg-convert >/dev/null 2>&1; then
       rsvg-convert -h 100 "$SPONSOR" -o "$SPONSOR_PNG"
     else
-      convert -density 300 -background none "$SPONSOR" -resize x100 "$SPONSOR_PNG"
+      convert -density 300 -background none "$SPONSOR" -resize x200 "$SPONSOR_PNG"
     fi
     ;;
   *)

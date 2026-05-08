@@ -30,8 +30,10 @@ font package the default template uses.
 
 - Background: change `\pgfdeclareimage` path to swap in a different file
   from `../backgrounds/`.
-- Font: defaults to Inter via the `inter` LaTeX package. Remove that line if
-  you don't have it installed; Beamer will fall back to its default sans.
+- Font: defaults to Barlow (CNCF primary typeface) via the `barlow`
+  LaTeX package. Install with `tlmgr install barlow` or via your distro's
+  TeX Live extras. Swap in a different package (e.g. `inter`,
+  `roboto`) if you want a different typeface.
 - Title slide vs. content: the template includes one of each — duplicate
   the `\begin{frame}…\end{frame}` block to add more.
 

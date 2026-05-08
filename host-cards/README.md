@@ -27,7 +27,7 @@ post, slide-deck title card.
 | `-b BG`      | `../backgrounds/securitynative-muc.png` | Background image |
 | `-W WIDTH`   | `1920` | Canvas width |
 | `-H HEIGHT`  | `1080` | Canvas height (use `1080` for 16:9, `1754` for A4 portrait) |
-| `-f FONT`    | `Inter` | Fontconfig font name |
+| `-f FONT`    | `Barlow` | Fontconfig font name (CNCF primary typeface) |
 | `-c COLOUR`  | `black` | Text fill colour |
 | `-l "HOSTED BY"`     | `HOSTED BY`     | Top label |
 | `-L "SPONSORED BY"`  | `SPONSORED BY`  | Bottom label |
@@ -61,4 +61,6 @@ If you swap in a different background, you may want to tweak the
 - `rsvg-convert` (recommended for clean SVG rendering); falls back to IM's
   SVG handling if missing.
 - A font installed via fontconfig matching the `-f` value (default
-  `Inter`).
+  `Barlow` — the CNCF primary typeface). Install via Google Fonts or
+  `apt install fonts-barlow` on Debian/Ubuntu. Override with `-f Inter`
+  etc. if you want a different typeface.
