@@ -24,9 +24,8 @@ SPONSOR_LABEL="SPONSORED BY"
 HOST_LABEL="HOSTED BY"
 W=1920
 H=1080
-FONT="Barlow-Bold"   # use the Postscript name so IM picks the exact weight,
-                     # not "any Barlow it finds first"
-TEXT_COLOR="black"
+FONT="Inter-Black"
+TEXT_COLOR="#0089FF"   # SecurityNative blue, sampled from the logo
 
 usage() {
   sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
@@ -97,10 +96,16 @@ case "$SPONSOR" in
     ;;
 esac
 
-# 3. Compose: bg → profile circle → sponsor logo → text on top
+# 3. Compose: bg → profile circle → sponsor logo → text on top.
+# All text rendered in UPPERCASE per the SecurityNative / CNCF visual style.
+NAME_UC="${NAME^^}"
+TITLE_UC="${TITLE^^}"
+HOST_LABEL_UC="${HOST_LABEL^^}"
+SPONSOR_LABEL_UC="${SPONSOR_LABEL^^}"
+
 ANNOTATE_TITLE=()
 if [ -n "$TITLE" ]; then
-  ANNOTATE_TITLE=(-pointsize 36 -annotate +0+830 "$TITLE")
+  ANNOTATE_TITLE=(-pointsize 36 -annotate +0+830 "$TITLE_UC")
 fi
 
 # Layout convention (1920×1080 SecurityNative-style background):
@@ -114,11 +119,11 @@ convert "$BG" -resize "${W}x${H}!" \
   "$SPONSOR_PNG" -gravity northwest -geometry +120+395 -composite \
   -font "$FONT" -fill "$TEXT_COLOR" \
   -gravity north \
-  -pointsize 36 -annotate +0+140 "$HOST_LABEL" \
-  -pointsize 80 -annotate +0+710 "$NAME" \
+  -pointsize 36 -annotate +0+140 "$HOST_LABEL_UC" \
+  -pointsize 80 -annotate +0+710 "$NAME_UC" \
   "${ANNOTATE_TITLE[@]}" \
   -gravity northwest \
-  -pointsize 28 -annotate +120+360 "$SPONSOR_LABEL" \
+  -pointsize 28 -annotate +120+360 "$SPONSOR_LABEL_UC" \
   "$OUT"
 
 echo "Wrote $OUT"
