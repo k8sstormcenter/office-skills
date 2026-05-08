@@ -35,13 +35,12 @@ post, slide-deck title card.
 ## Example
 
 ```
-./make-host-card.sh \
-  -p ../headshots/steffen-kelch.jpg \
-  -n "Steffen Kelch" \
-  -t "Host" \
-  -s ../logos/sap.svg \
-  -o steffen-host-card.png
+./make-host-card.sh -p ../headshots/steffenkelch.jpeg -n "Steffen Kelch" -s ../logos/sap.svg -o steffen-host-card.png
 ```
+
+Run from the `host-cards/` directory. Produces `steffen-host-card.png` —
+1920×1080, Steffen's circular crop on the SecurityNative background, SAP
+logo as sponsor credit at the bottom.
 
 ## Requirements
 
