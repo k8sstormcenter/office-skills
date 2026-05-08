@@ -1,0 +1,28 @@
+# Editor / OS
+.DS_Store
+*.swp
+*~
+
+# Claude Code workspace — never commit
+.claude/
+
+# LaTeX build output
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Slideshow build output
+*.mp4
+poster-wall/
+frames/
+_tmp_*.png
+
+# Local secrets
+.env
+.env.*
