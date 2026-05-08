@@ -102,14 +102,22 @@ if [ -n "$TITLE" ]; then
   ANNOTATE_TITLE=(-pointsize 36 -annotate +0+830 "$TITLE")
 fi
 
+# Layout convention (1920×1080 SecurityNative-style background):
+#   - bg has a top logo strip and a bottom-1/4 banner; keep content in the
+#     middle band (~y=180..810).
+#   - Profile pic + name + HOSTED BY: centred horizontally in middle band.
+#   - Sponsor logo + SPONSORED BY: left side, vertically centred in middle
+#     band, between the top logo and the bottom banner.
 convert "$BG" -resize "${W}x${H}!" \
-  "$PROF_PNG"    -gravity north -geometry +0+170 -composite \
-  "$SPONSOR_PNG" -gravity north -geometry +0+950 -composite \
-  -font "$FONT" -fill "$TEXT_COLOR" -gravity north \
-  -pointsize 36 -annotate +0+110 "$HOST_LABEL" \
+  "$PROF_PNG"    -gravity north     -geometry +0+200   -composite \
+  "$SPONSOR_PNG" -gravity northwest -geometry +120+450 -composite \
+  -font "$FONT" -fill "$TEXT_COLOR" \
+  -gravity north \
+  -pointsize 36 -annotate +0+140 "$HOST_LABEL" \
   -pointsize 80 -annotate +0+710 "$NAME" \
   "${ANNOTATE_TITLE[@]}" \
-  -pointsize 28 -annotate +0+900 "$SPONSOR_LABEL" \
+  -gravity northwest \
+  -pointsize 28 -annotate +120+420 "$SPONSOR_LABEL" \
   "$OUT"
 
 echo "Wrote $OUT"

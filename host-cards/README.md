@@ -40,7 +40,20 @@ post, slide-deck title card.
 
 Run from the `host-cards/` directory. Produces `steffen-host-card.png` —
 1920×1080, Steffen's circular crop on the SecurityNative background, SAP
-logo as sponsor credit at the bottom.
+logo as sponsor credit on the left, vertically centred between the top
+logo strip and the bottom-1/4 banner of the background.
+
+## Layout
+
+The script assumes a background with a logo strip at the top and a banner
+across the bottom quarter (the SecurityNative MUC layout). It places:
+
+- `HOSTED BY` + circular profile pic + name → centred in the middle band
+- `SPONSORED BY` + sponsor logo → left side, vertically centred in the
+  middle band
+
+If you swap in a different background, you may want to tweak the
+`-geometry` offsets in the script.
 
 ## Requirements
 
