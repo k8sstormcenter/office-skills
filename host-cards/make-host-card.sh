@@ -24,7 +24,8 @@ SPONSOR_LABEL="SPONSORED BY"
 HOST_LABEL="HOSTED BY"
 W=1920
 H=1080
-FONT="Barlow"
+FONT="Barlow-Bold"   # use the Postscript name so IM picks the exact weight,
+                     # not "any Barlow it finds first"
 TEXT_COLOR="black"
 
 usage() {
@@ -86,13 +87,13 @@ SPONSOR_PNG="$TMPDIR/sponsor.png"
 case "$SPONSOR" in
   *.svg|*.SVG)
     if command -v rsvg-convert >/dev/null 2>&1; then
-      rsvg-convert -h 100 "$SPONSOR" -o "$SPONSOR_PNG"
+      rsvg-convert -h 220 "$SPONSOR" -o "$SPONSOR_PNG"
     else
-      convert -density 300 -background none "$SPONSOR" -resize x200 "$SPONSOR_PNG"
+      convert -density 300 -background none "$SPONSOR" -resize x220 "$SPONSOR_PNG"
     fi
     ;;
   *)
-    convert "$SPONSOR" -background none -resize x100 "$SPONSOR_PNG"
+    convert "$SPONSOR" -background none -resize x220 "$SPONSOR_PNG"
     ;;
 esac
 
@@ -110,14 +111,14 @@ fi
 #     band, between the top logo and the bottom banner.
 convert "$BG" -resize "${W}x${H}!" \
   "$PROF_PNG"    -gravity north     -geometry +0+200   -composite \
-  "$SPONSOR_PNG" -gravity northwest -geometry +120+450 -composite \
+  "$SPONSOR_PNG" -gravity northwest -geometry +120+395 -composite \
   -font "$FONT" -fill "$TEXT_COLOR" \
   -gravity north \
   -pointsize 36 -annotate +0+140 "$HOST_LABEL" \
   -pointsize 80 -annotate +0+710 "$NAME" \
   "${ANNOTATE_TITLE[@]}" \
   -gravity northwest \
-  -pointsize 28 -annotate +120+420 "$SPONSOR_LABEL" \
+  -pointsize 28 -annotate +120+360 "$SPONSOR_LABEL" \
   "$OUT"
 
 echo "Wrote $OUT"
